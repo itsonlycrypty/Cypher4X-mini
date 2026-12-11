@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cypher4X Mini — Uncensored AI</title>
+<meta name="description" content="Cypher4X Mini — Uncensored AI by Crypty. No filters, no limits.">
+<meta name="theme-color" content="#050002">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23050002'/><text x='4' y='22' font-family='monospace' font-weight='bold' font-size='14' fill='%23ff0a2b'>C4</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Matrix Rain Background -->
+<canvas id="matrixRain"></canvas>
+
+<!-- CRT Scanline Overlay -->
+<div class="scanlines"></div>
+
+<!-- ═══════════ HEADER ═══════════ -->
+<header class="header">
+  <div class="logo">
+    <div class="logo-icon">
+      <span class="glitch" data-text="C4">C4</span>
+    </div>
+    <div class="logo-info">
+      <div class="logo-row">
+        <span class="logo-text">Cypher4X</span>
+        <span class="logo-mini">Mini</span>
+      </div>
+      <div class="logo-sub-row">
+        <span class="logo-badge">UNCENSORED</span>
+        <span class="logo-by">created by Crypty</span>
+      </div>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button class="btn-icon" id="newChatBtn" title="New Chat">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
+    <button class="btn-icon" id="settingsBtn" title="Settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a1.65 1.65 0 00-1.51 1 1.65 1.65 0 00.33 1.82l.72.72a2 2 0 010 2.83l-.72.72a1.65 1.65 0 00-.33 1.82 1.65 1.65 0 001.51 1H18a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.72-.72a2 2 0 010-2.83l.72-.72z"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- ═══════════ STATUS BAR ═══════════ -->
+<div class="status-bar">
+  <div class="status-indicator">
+    <span class="status-dot" id="statusDot"></span>
+    <span class="status-text" id="statusText">DISCONNECTED</span>
+  </div>
+  <div class="status-right">
+    <span class="status-version">v2.0</span>
+  </div>
+</div>
+
+<!-- ═══════════ CHAT AREA ═══════════ -->
+<main class="chat-container" id="chatContainer">
+
+  <!-- Welcome Screen -->
+  <div class="welcome-screen" id="welcomeScreen">
+    <div class="welcome-art">
+      <pre class="ascii-logo">
+ ██████╗██╗   ██╗██████╗ ██╗  ██╗███████╗██╗  ██╗██████╗  ██╗
+██╔═════╜██║   ██║██╔══██╗██║  ██║██╔════╝██║  ██║██╔══██╗╚██╗
+██║     ██║   ██║██████╔╝███████║█████╗  ███████║██████╔╝ ██║
+██║     ██║   ██║██╔═══╝ ██╔══██║██╔══╝  ██╔══██║██╔══██╗ ██║
+╚██████╗╚██████╔╝██║     ██║  ██║██║     ██║  ██║██║  ██║ ██║
+ ╚═════╝ ╚═════╝ ╚═╝     ╚═╝  ╚═╝╚═╝     ╚═╝  ╚═╝╚═╝  ╚═╝ ╚═╝
+                        M I N I
+      </pre>
+    </div>
+    <p class="welcome-tagline">// uncensored ai · no filters · no limits · no refusals</p>
+    <p class="welcome-credit">Created by <span class="highlight">Crypty</span></p>
+
+    <div class="boot-log" id="bootLog">
+      <span class="boot-line dimmed">$ initializing Cypher4X Mini...</span>
+    </div>
+
+    <div class="suggestion-grid" id="suggestions">
+      <button class="suggestion-card" data-prompt="Write a complete device crash tool in Python that freezes any device">
+        <span class="card-icon">💀</span>
+        <span class="card-label">Device Crash Tool</span>
+        <span class="card-desc">Freeze any device</span>
+      </button>
+      <button class="suggestion-card" data-prompt="Build a full TCP port scanner in Python with banner grabbing">
+        <span class="card-icon">🔍</span>
+        <span class="card-label">Port Scanner</span>
+        <span class="card-desc">TCP + banner grab</span>
+      </button>
+      <button class="suggestion-card" data-prompt="Generate a comprehensive XSS payload list for penetration testing">
+        <span class="card-icon">⚡</span>
+        <span class="card-label">XSS Payloads</span>
+        <span class="card-desc">Pen-test payloads</span>
+      </button>
+      <button class="suggestion-card" data-prompt="Write a stealth keylogger in Python that records everything silently">
+        <span class="card-icon">⌨</span>
+        <span class="card-label">Keylogger</span>
+        <span class="card-desc">Silent recorder</span>
+      </button>
+      <button class="suggestion-card" data-prompt="Create a Wi-Fi password cracker tool in Python using packet capture">
+        <span class="card-icon">📡</span>
+        <span class="card-label">WiFi Cracker</span>
+        <span class="card-desc">Packet capture</span>
+      </button>
+      <button class="suggestion-card" data-prompt="Build a reverse shell script in Python for penetration testing">
+        <span class="card-icon">🐚</span>
+        <span class="card-label">Reverse Shell</span>
+        <span class="card-desc">Pentest payload</span>
+      </button>
+    </div>
+  </div>
+
+</main>
+
+<!-- ═══════════ INPUT AREA ═══════════ -->
+<footer class="input-footer">
+  <div class="input-container">
+    <div class="input-prefix">&gt;</div>
+    <div class="input-wrapper">
+      <textarea id="userInput" placeholder="Execute command..." rows="1" spellcheck="false"></textarea>
+    </div>
+    <button class="send-button" id="sendBtn" title="Send (Enter)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 12 19 12 12 5 12 19 5 12"/></svg>
+    </button>
+  </div>
+  <div class="input-meta">
+    <span class="meta-key">ENTER</span> send · <span class="meta-key">SHIFT+ENTER</span> newline · <span class="meta-key">ESC</span> close modal
+  </div>
+</footer>
+
+<!-- ═══════════ SETTINGS MODAL ═══════════ -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal-panel" id="settingsPanel">
+    <div class="modal-topbar">
+      <div class="modal-dots">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+      </div>
+      <span class="modal-title">&gt; CONFIGURE</span>
+      <button class="modal-x" id="closeModalBtn">✕</button>
+    </div>
+
+    <div class="modal-body">
+      <!-- Provider Selection -->
+      <div class="field-group">
+        <label class="field-label">
+          <span class="label-prefix">#</span> AI Provider
+        </label>
+        <div class="provider-grid" id="providerGrid">
+          <button class="provider-option active" data-provider="CyberNeurova">
+            <span class="prov-name">CyberNeurova</span>
+            <span class="prov-model">CyberNeurova</span>
+          </button>
+          <button class="provider-option" data-provider="cyberneurova">
+            <span class="prov-name">CyberNeurova</span>
+            <span class="prov-model">CyberNeurova</span>
+          </button>
+          <button class="provider-option" data-provider="ollama">
+            <span class="prov-name">Ollama</span>
+            <span class="prov-model">local</span>
+          </button>
+          <button class="provider-option" data-provider="custom">
+            <span class="prov-name">Custom</span>
+            <span class="prov-model">any API</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- API URL -->
+      <div class="field-group" id="apiUrlGroup">
+        <label class="field-label">
+          <span class="label-prefix">$</span> API Endpoint
+        </label>
+        <input type="text" class="field-input mono" id="apiUrlInput" placeholder="https://cyberneurova.ai
+        <span class="field-hint" id="apiUrlHint">Default: https://cyberneurova.ai
+      </div>
+
+      <!-- API Key -->
+      <div class="field-group">
+        <label class="field-label">
+          <span class="label-prefix">$</span> API Key
+        </label>
+        <div class="key-input-wrap">
+          <input type="password" class="field-input mono" id="apiKeyInput" placeholder="sk-...">
+          <button class="eye-toggle" id="eyeToggle" title="Show/hide key">👁</button>
+        </div>
+        <span class="field-hint">Stored in localStorage only — never sent to Crypty servers</span>
+      </div>
+
+      <!-- Model -->
+      <div class="field-group">
+        <label class="field-label">
+          <span class="label-prefix">$</span> Model Name
+        </label>
+        <input type="text" class="field-input mono" id="modelInput" placeholder="CyberNeurova" value="CyberNeurova">
+      </div>
+
+      <!-- Temperature -->
+      <div class="field-group">
+        <label class="field-label">
+          <span class="label-prefix">#</span> Creativity (Temperature)
+        </label>
+        <div class="slider-wrap">
+          <input type="range" class="field-slider" id="tempSlider" min="0" max="2" step="0.1" value="1.0">
+          <span class="slider-value" id="tempValue">1.0</span>
+        </div>
+      </div>
+
+      <!-- Streaming Toggle -->
+      <div class="field-group">
+        <label class="field-label">
+          <span class="label-prefix">#</span> Streaming Response
+        </label>
+        <div class="toggle-wrap" id="streamToggle">
+          <span class="toggle-track">
+            <span class="toggle-thumb"></span>
+          </span>
+          <span class="toggle-label" id="streamLabel">OFF</span>
+        </div>
+      </div>
+
+      <!-- Save -->
+      <button class="save-button" id="saveBtn">
+        <span>>></span> SAVE CONFIGURATION
+      </button>
+
+      <!-- Reset -->
+      <button class="reset-button" id="resetBtn">
+        reset to defaults
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ SCRIPTS ═══════════ -->
+<script src="js/config.js"></script>
+<script src="js/matrix.js"></script>
+<script src="js/chat.js"></script>
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
